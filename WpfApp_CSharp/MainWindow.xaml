@@ -1,0 +1,84 @@
+﻿<Window x:Class="WpfApp_CSharp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:WpfApp_CSharp.Desktop.ViewModels"
+        xmlns:local="clr-namespace:WpfApp_CSharp"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="480" Width="800">
+    <!-- Set DataContext directly in XAML (or via Dependency Injection in App.xaml.cs) -->
+    <Window.DataContext>
+        <vm:SimulationViewModel />
+    </Window.DataContext>
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0"
+                   Text="Thermal Stress Simulation (Fortran/C++ Interop)"
+                   FontSize="16" FontWeight="SemiBold" Margin="0,0,0,15"/>
+
+        <!-- Progress Bar -->
+        <ProgressBar Grid.Row="1"
+                     Height="22"
+                     Minimum="0" Maximum="100"
+                     Value="{Binding ProgressValue}"
+                     Margin="0,0,0,8"/>
+
+        <!-- Status Message -->
+        <TextBlock Grid.Row="2"
+                   Text="{Binding StatusMessage}"
+                   Foreground="#333333"
+                   Margin="0,0,0,15"/>
+
+        <!-- Output Summary Box -->
+        <Border Grid.Row="3"
+                Background="#F4F6F8"
+                BorderBrush="#D0D7DE"
+                BorderThickness="1"
+                CornerRadius="4"
+                Padding="12"
+                Margin="0,0,0,15">
+            <TextBlock Text="{Binding ResultSummary}"
+                       FontFamily="Consolas"
+                       FontSize="13"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Center"/>
+        </Border>
+        
+        <!-- Add one more RowDefinition in <Grid.RowDefinitions> -->
+        <!-- Row 0: Header, Row 1: ProgressBar, Row 2: Status, Row 3: Summary, Row 4: DataGrid, Row 5: Buttons -->
+
+        <DataGrid Grid.Row="4"
+                  ItemsSource="{Binding History}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Margin="0,0,0,15">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Run Date" Binding="{Binding RunDate, StringFormat=yyyy-MM-dd HH:mm:ss}" Width="150"/>
+                <DataGridTextColumn Header="Iterations" Binding="{Binding Iterations}" Width="80"/>
+                <DataGridTextColumn Header="Peak Stress (MPa)" Binding="{Binding PeakStress, StringFormat=F2}" Width="115"/>
+                <DataGridTextColumn Header="Final Temp (°C)" Binding="{Binding FinalTemperature, StringFormat=F1}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Action Buttons bound to ICommand -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Run Simulation"
+                    Command="{Binding RunCommand}"
+                    Width="130" Height="32"
+                    Margin="0,0,10,0"/>
+            <Button Content="Cancel"
+                    Command="{Binding CancelCommand}"
+                    Width="90" Height="32"/>
+        </StackPanel>
+    </Grid>
+</Window>
