@@ -1,4 +1,4 @@
-markdown
+
 # Engineering Simulation Viewer (WPF + MVVM + Native Interop + EF Core)
 
 A **.NET 10 WPF** desktop application demonstrating clean **MVVM** architecture, **native C++/Fortran DLL interoperability (`P/Invoke`)**, asynchronous background execution (`Task.Run`), and **Entity Framework Core** persistence.
