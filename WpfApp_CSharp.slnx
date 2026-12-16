@@ -1,3 +1,11 @@
 <Solution>
-  <Project Path="WpfApp_CSharp/WpfApp_CSharp.csproj" />
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="MathEngine/MathEngine.vcxproj" Id="3eef8db8-120d-4ac5-a762-a0e91f146fd2" />
+  <Project Path="WpfApp_CSharp/WpfApp_CSharp.csproj">
+    <Platform Solution="Debug|x64" Project="x64" />
+  </Project>
 </Solution>

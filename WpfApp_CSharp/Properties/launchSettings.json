@@ -1,0 +1,9 @@
+json
+{
+  "profiles": {
+    "WpfApp_CSharp": {
+      "commandName": "Project",
+      "nativeDebugging": true
+    }
+  }
+}

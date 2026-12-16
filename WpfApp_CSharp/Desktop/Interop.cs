@@ -32,4 +32,5 @@ namespace WpfApp_CSharp.Desktop.Interop
             int nodeCount,
             out SimulationOutput output);
     }
+
 }

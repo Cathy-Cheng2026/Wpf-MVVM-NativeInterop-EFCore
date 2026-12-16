@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.IO;
 using Microsoft.EntityFrameworkCore;
+using WpfApp_CSharp.Desktop.Interop;
 
 namespace WpfApp_CSharp.Desktop.Data
 {
