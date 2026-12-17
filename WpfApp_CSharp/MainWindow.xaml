@@ -58,6 +58,7 @@
 
         <DataGrid Grid.Row="4"
                   ItemsSource="{Binding History}"
+                  SelectedItem="{Binding SelectedSimulation, Mode=TwoWay}"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   Margin="0,0,0,15">
@@ -78,6 +79,10 @@
                     Margin="0,0,10,0"/>
             <Button Content="Cancel"
                     Command="{Binding CancelCommand}"
+                    Width="90" Height="32"/>
+            <Button Content="Delete Selected"
+                    Command="{Binding DeleteCommand}"
+                    Margin="8,0,0,0"
                     Width="90" Height="32"/>
         </StackPanel>
     </Grid>

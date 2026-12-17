@@ -29,13 +29,28 @@ namespace WpfApp_CSharp.Desktop.ViewModels
         public SimulationViewModel() : this(new SimulationService()) { }
         public ObservableCollection<SimulationRecord> History { get; } = new();
 
+        private SimulationRecord? _selectedSimulation;
+        public SimulationRecord? SelectedSimulation
+        {
+            get => _selectedSimulation;
+            set
+            {
+                if (_selectedSimulation == value) return;
+                _selectedSimulation = value;
+                OnPropertyChanged();
+                CommandManager.InvalidateRequerySuggested();
+            }
+        }
+
         public SimulationViewModel(ISimulationService simulationService)
         {
             _simulationService = simulationService;
             RunCommand = new AsyncRelayCommand(RunSimulationAsync, () => !IsBusy);
             CancelCommand = new RelayCommand(CancelSimulation, () => IsBusy);
+            DeleteCommand = new AsyncRelayCommand(DeleteSelectedAsync, () => !IsBusy && SelectedSimulation != null);
             _ = LoadHistoryAsync(); // Load saved rows from SQLite on startup
         }
+
         private async Task LoadHistoryAsync()
         {
             using var db = new SimulationDbContext();
@@ -59,7 +74,7 @@ namespace WpfApp_CSharp.Desktop.ViewModels
                 if (_isBusy == value) return;
                 _isBusy = value;
                 OnPropertyChanged();
-                CommandManager.InvalidateRequerySuggested(); // Refreshes Run/Cancel button states
+                CommandManager.InvalidateRequerySuggested(); // Refreshes Run/Cancel/Delete button states
             }
         }
 
@@ -83,6 +98,19 @@ namespace WpfApp_CSharp.Desktop.ViewModels
 
         public ICommand RunCommand { get; }
         public ICommand CancelCommand { get; }
+        public ICommand DeleteCommand { get; }
+
+        private async Task DeleteSelectedAsync()
+        {
+            if (SelectedSimulation == null) return;
+
+            var recordToRemove = SelectedSimulation;
+            await SimulationDbContext.DeleteRecordAsync(recordToRemove.Id);
+
+            History.Remove(recordToRemove);
+            SelectedSimulation = null;
+            StatusMessage = $"Deleted record #{recordToRemove.Id}.";
+        }
 
         private async Task RunSimulationAsync()
         {
